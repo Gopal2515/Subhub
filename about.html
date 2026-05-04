@@ -1,0 +1,175 @@
+<script>
+let user = localStorage.getItem("username");
+
+if(!user) {
+  window.location.href = "login.html";
+}
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About - Subbhub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <script>
+
+
+if(!user) {
+  window.location.href = "login.html";
+}
+</script>
+
+
+<header>
+  <p id="welcomeUser"></p>
+  <p id="welcomeUser"></p>
+  <h1>📘 About Subbhub</h1>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<div class="content">
+  <h2>About Page</h2>
+  <p>Subbhub ek simple aur smart website hai jo tumne banayi hai 😎</p>
+
+  <button onclick="goBack()">Go Back</button>
+</div>
+
+<script>
+function goBack() {
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html> 
+<p id="welcomeUser"></p>
+
+
+
+<script>
+function logout() {
+  localStorage.removeItem("username");
+  window.location.href = "login.html";
+}
+</script>
+
+  
+<script>
+
+// page load pe notes show
+window.onload = function() {
+  let notes = JSON.parse(localStorage.getItem("notes")) || [];
+  notes.forEach(note => showNote(note));
+};
+
+
+
+function showNote(note) {
+  let li = document.createElement("li");
+  li.innerText = note;
+
+  document.getElementById("notesList").appendChild(li);
+}
+
+</script>
+</script>
+<div class="btn-group">
+  <button onclick="darkMode()">🌙 Dark Mode</button>
+  <button onclick="logout()">Logout</button>
+</div>
+<div class="content">
+  <h2>My Notes</h2>
+
+  <input type="text" id="noteInput" placeholder="Write something...">
+  <br><br>
+
+  <button onclick="addNote()">Add Note</button>
+
+  <ul id="notesList"></ul>
+</div>
+<a href="login.html">
+  <button>Login</button>
+</a>
+<div class="btn-group">
+  <button onclick="darkMode()">🌙 Dark Mode</button>
+  <button onclick="logout()">Logout</button>
+</div>
+function logout() {
+  localStorage.removeItem("username");
+  window.location.href = "login.html";
+}
+function darkMode() {
+  document.body.classList.toggle("dark");
+}
+<div class="content">
+  <h2>My Notes</h2>
+
+  <input type="text" id="noteInput" placeholder="Write something...">
+  <br><br>
+
+  <button onclick="addNote()">Add Note</button>
+
+  <ul id="notesList"></ul>
+</div>
+<a href="login.html">
+  <button>Login</button>
+</a>
+<script>
+
+// 🔐 Login check
+let user = localStorage.getItem("username");
+if(!user){
+  window.location.href = "login.html";
+}
+
+// 😎 Welcome name + notes load
+window.onload = function() {
+  let name = localStorage.getItem("username");
+  if(name){
+    document.getElementById("welcomeUser").innerText = "Welcome " + name + " 😎";
+  }
+
+  let notes = JSON.parse(localStorage.getItem("notes")) || [];
+  notes.forEach(note => showNote(note));
+};
+
+// 🌙 Dark mode
+function darkMode() {
+  document.body.classList.toggle("dark");
+}
+
+// 🔐 Logout
+function logout() {
+  localStorage.removeItem("username");
+  window.location.href = "login.html";
+}
+
+// ➕ Add note
+function addNote() {
+  let input = document.getElementById("noteInput");
+  let note = input.value;
+
+  if(note === "") return;
+
+  let notes = JSON.parse(localStorage.getItem("notes")) || [];
+  notes.push(note);
+  localStorage.setItem("notes", JSON.stringify(notes));
+
+  showNote(note);
+  input.value = "";
+}
+
+// 📌 Show note
+function showNote(note) {
+  let li = document.createElement("li");
+  li.innerText = note;
+  document.getElementById("notesList").appendChild(li);
+}
+
+</script>

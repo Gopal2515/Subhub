@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login - Subbhub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="content">
+  <h2>Login</h2>
+
+  <input type="text" id="username" placeholder="Enter Username"><br><br>
+  <input type="password" id="password" placeholder="Enter Password"><br><br>
+
+  <button onclick="login()">Login</button>
+
+  <p id="result"></p>
+</div>
+
+<script>
+function login() {
+  let user = document.getElementById("username").value;
+  let pass = document.getElementById("password").value;
+
+  if(user === "admin" && pass === "1234") {
+    window.location.href = "index.html";
+  } else {
+    document.getElementById("result").innerText = "Wrong login ❌";
+  }
+}
+</script>
+
+</body>
+</html>
+<script>
+function login() {
+  let user = document.getElementById("username").value;
+  let pass = document.getElementById("password").value;
+
+  if(user !== "" && pass !== "") {
+    localStorage.setItem("username", user); // save
+    window.location.href = "index.html";
+  } else {
+    document.getElementById("result").innerText = "Enter details ❌";
+  }
+}
+</script>
